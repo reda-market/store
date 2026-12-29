@@ -437,6 +437,46 @@ img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index
   .rv{opacity:1!important;transform:none!important}
   .strip .track{animation:none!important;transform:none!important}
 }
+
+/* ---------- motion: block under the hero ---------- */
+@keyframes stripesMove{from{background-position:0 0}to{background-position:64px 0}}
+@keyframes promoFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-.5deg)}}
+@keyframes promoGlow{0%,100%{box-shadow:0 12px 30px rgba(107,63,160,.26)}50%{box-shadow:0 20px 44px rgba(107,63,160,.46)}}
+@keyframes numPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@keyframes sweep{0%{transform:translateX(-140%)}55%,100%{transform:translateX(180%)}}
+@keyframes featIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.promo{animation:promoFloat 6.5s ease-in-out infinite,promoGlow 5s ease-in-out infinite;will-change:transform}
+.promo::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 9px,transparent 9px 18px);
+  background-size:64px 64px;animation:stripesMove 2.8s linear infinite}
+.promo .big{display:inline-block;animation:numPulse 2.4s ease-in-out infinite;transform-origin:center}
+
+.feat{position:relative;overflow:hidden}
+.feat::after{content:'';position:absolute;top:-30%;bottom:-30%;width:55%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(107,63,160,.16),transparent);
+  animation:sweep 4.6s ease-in-out infinite}
+.feat:nth-child(2)::after{animation-delay:.5s}
+.feat:nth-child(3)::after{animation-delay:1s}
+.feat:nth-child(4)::after{animation-delay:1.5s}
+.feat .t{transition:transform .22s ease,color .22s ease}
+.feat:active .t{transform:translateY(-2px);color:var(--accent)}
+.feats.in .feat{animation:featIn .55s cubic-bezier(.2,.7,.3,1) both}
+.feats.in .feat:nth-child(2){animation-delay:.12s}
+.feats.in .feat:nth-child(3){animation-delay:.24s}
+.feats.in .feat:nth-child(4){animation-delay:.36s}
+
+.catcard .ci{overflow:hidden}
+.catcard .ci img.ph{transform:scale(1.12);transition:transform .35s ease-out;will-change:transform}
+.catcard .cn,.catcard .cc{transition:transform .26s ease,color .26s ease}
+.catcard:active .cn{transform:translateY(-3px);color:var(--accent)}
+.catcard:active .ci img.ph{transform:scale(1.18)}
+
+@media (prefers-reduced-motion:reduce){
+  .promo,.promo::after,.promo .big,.feat::after{animation:none!important}
+  .feats.in .feat{animation:none!important;opacity:1!important;transform:none!important}
+  .catcard .ci img.ph{transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -590,10 +630,10 @@ const catName = id => (CATS.find(c => c.id === id) || {}).name || '';
 /* ---------------- المنتجات (بيانات تجريبية على نسق تشكيلة محلات الحديد المودرن) ---------------- */
 const PRODUCTS = [
   {
-    id: 'set-dining-4', name: 'طقم سفرة: ترابيزة 120 + 4 كراسي', cat: 'sets', kind: 'diningSet',
+    id: 'set-dining-4', name: 'طقم سفرة: ترابيزة دائرية 120 + 4 كراسي', cat: 'sets', kind: 'diningSet',
     price: 21900, old: 24500, stock: 3, tag: 'الأكثر مبيعًا',
-    lead: 'طقم كامل لسفرة أربعة أفراد: ترابيزة 120×80 وأربع كراسي معدن بنفس اللون، جاهز على التركيب.',
-    dim: '120 × 80 × 75', weight: '62 كجم', mat: MAT_LINE,
+    lead: 'طقم كامل لسفرة أربعة أفراد: ترابيزة دائرية 120 وأربع كراسي معدن بنفس اللون، جاهز على التركيب.',
+    dim: '120 × 120 × 75', weight: '52 كجم', mat: MAT_LINE,
     finishes: ['black', 'gold', 'white'],
     bullets: ['ترابيزة + 4 كراسي بنفس التشطيب', 'سطح حديد 2 مم وقوائم 4×4 سم', 'دهان بودرة مقاوم للخدش والرطوبة', 'بيتفك للتنقل ويرجع يتركب']
   },
@@ -682,12 +722,12 @@ const PRODUCTS = [
     bullets: ['مستويين حديد', 'عمق 30 سم', 'سهل التجميع', 'متاح 100 سم بالطلب']
   },
   {
-    id: 'chair-mesh', name: 'كرسي معدن مش (شبك)', cat: 'seating', kind: 'meshChair',
+    id: 'chair-mesh', name: 'كرسي معدن أبيض بظهر مقوّس', cat: 'seating', kind: 'meshChair',
     price: 3850, stock: 12,
-    lead: 'كرسي بظهر شبك حديد وقعدة قماش، خفيف وشكله مفتوح على المساحة.',
+    lead: 'كرسي معدن بظهر مقوّس وقعدة مريحة، خفيف وشكله مفتوح على المساحة.',
     dim: '45 × 50 × 82', weight: '7 كجم', mat: 'هيكل حديد مطلي بودرة + قعدة قماش · شغل يد في مصر',
-    finishes: ['black', 'white', 'gold'],
-    fabric: ['beige', 'grey', 'olive'],
+    finishes: ['white', 'black'],
+    fabric: ['beige', 'grey'],
     bullets: ['ظهر شبك ملحوم', 'قعدة قماش قابلة للتغيير', 'يستحمل 120 كجم', 'بيتكدس فوق بعضه']
   },
   {
@@ -717,9 +757,9 @@ const PRODUCTS = [
     bullets: ['هيكل حديد 2 مم', 'قعدة قماش أو حديد', 'يستحمل 120 كجم', 'بيتكدس']
   },
   {
-    id: 'outdoor-set2', name: 'طقم جاردن: ترابيزة 150 + 6 كراسي', cat: 'outdoor', kind: 'outdoorSet',
+    id: 'outdoor-set2', name: 'طقم جاردن: كنبة + كرسيين + ترابيزة', cat: 'outdoor', kind: 'outdoorSet',
     price: 14800, stock: 4,
-    lead: 'طقم جاهز للبلكونة أو التراس: ترابيزة دايرية 80 وكرسيين معدن.',
+    lead: 'طقم جاهز للبلكونة أو التراس: كنبة وكرسيين وترابيزة معدن، كلهم بنفس التشطيب.',
     dim: '150 × 90 × 74', weight: '58 كجم', mat: 'حديد مجلفن مطلي بودرة خارجي · شغل يد في مصر',
     finishes: ['olive', 'black', 'grey'],
     bullets: ['3 قطع بسعر واحد', 'دهان خارجي مقاوم للشمس', 'كراسي بميل مريح للظهر', 'تتفك بسهولة للنقل']
@@ -1758,6 +1798,41 @@ syncBadges();
       document.querySelectorAll('.rv:not(.in)').forEach(function(el){ el.classList.add('in'); });
     }, 1400);
   }
+
+  /* ---------- parallax على صور الأقسام + عدّاد 250 ---------- */
+  var pRaf = null;
+  function parallax(){
+    if(reduce) return;
+    var vh = window.innerHeight || 800;
+    document.querySelectorAll('.catcard .ci img.ph').forEach(function(img){
+      var r = img.parentNode.getBoundingClientRect();
+      if(r.bottom < -80 || r.top > vh + 80) return;
+      var p = ((r.top + r.height/2) - vh/2) / vh;
+      img.style.transform = 'translateY(' + (p * -16).toFixed(2) + 'px) scale(1.14)';
+    });
+  }
+  function onScroll(){
+    if(pRaf) return;
+    pRaf = requestAnimationFrame(function(){ pRaf = null; parallax(); header(); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  function countUp(){
+    if(reduce) return;
+    document.querySelectorAll('.promo .big').forEach(function(el){
+      if(el.dataset.counted) return; el.dataset.counted='1';
+      var target = parseInt((el.textContent||'250').replace(/\D/g,''),10) || 250, t0 = performance.now();
+      (function step(t){
+        var k = Math.min(1,(t-t0)/1100), v = Math.round(target * (1-Math.pow(1-k,3)));
+        el.textContent = v; if(k<1) requestAnimationFrame(step); else el.textContent = target;
+      })(t0);
+    });
+  }
+  function hook2(){
+    var rv = revealNow; /* keep */
+    countUp(); parallax();
+  }
+
   function header(){
     var h = document.querySelector('.hd'); if(!h) return;
     h.classList.toggle('small', (window.scrollY||0) > 36);
@@ -1775,6 +1850,7 @@ syncBadges();
     w.__hooked = true; window[name] = w;
   }
   ['render','syncBadges'].forEach(hook);
+  window.addEventListener('scroll', function(){ if(!pRaf){ pRaf = requestAnimationFrame(function(){ pRaf=null; parallax(); countUp(); }); } }, {passive:true});
 
   /* نبضة على رقم السلة لما يتغير */
   var dot = document.getElementById('cartDot');
@@ -1785,7 +1861,7 @@ syncBadges();
     }).observe(dot,{childList:true,characterData:true,attributes:true,attributeFilter:['hidden']});
   }
 
-  marquee(); revealNow(); header();
+  marquee(); revealNow(); header(); parallax(); countUp();
   setTimeout(function(){ marquee(); revealNow(); header(); }, 60);
 })();
 </script>
