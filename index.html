@@ -358,7 +358,13 @@ body{background:#f7f6f9}
 /* product grid cards (reference style) */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
 .pcard{background:#fff;border-radius:14px;box-shadow:var(--shadow-card);text-align:center;padding-bottom:10px;overflow:hidden}
-.pcard .pic{aspect-ratio:1/1;background:#f8f8fa;position:relative}
+.pcard .pic{aspect-ratio:1/1;background:#f8f8fa;position:relative;overflow:hidden}
+.pcard .pic,.stage,.ci,.cimg{position:relative}
+img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;display:block}
+.pcard .pic img.ph{transition:transform .55s cubic-bezier(.2,.7,.3,1)}
+.pcard:active .pic img.ph{transform:scale(1.03)}
+.stage img.ph{position:absolute;inset:0;height:100%}
+.stage{aspect-ratio:1/1;overflow:hidden}
 .pcard .tagb{top:8px;inset-inline-start:8px;font-size:9.5px;padding:3px 8px}
 .pcard .pb{padding:8px 8px 0}
 .pcard .nm{font-size:11.5px;font-weight:800;line-height:1.45;min-height:34px}
@@ -390,10 +396,55 @@ body{background:#f7f6f9}
 .shell{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 .pdp{padding-bottom:110px}
 
+
+/* ---------------- motion ---------------- */
+@keyframes marqRTL{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@keyframes badgePulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.055)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes dotPop{0%{transform:scale(.35)}62%{transform:scale(1.28)}100%{transform:scale(1)}}
+@keyframes sheen{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+
+.strip{background:linear-gradient(90deg,var(--accent-dark),var(--accent));color:#fff;overflow:hidden;position:relative}
+.strip .track{display:flex;flex:none;width:max-content;animation:marqRTL 26s linear infinite;will-change:transform}
+.strip .track span{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;padding:7px 0;white-space:nowrap}
+.strip .track span b{color:#f2d99a;font-weight:800}
+.strip .track span::after{content:'◆';font-size:7px;opacity:.45;margin:0 14px}
+
+.hd{transition:min-height .22s ease,padding .22s ease,box-shadow .22s ease}
+.hd.small{min-height:46px;padding:3px 10px;box-shadow:0 6px 20px rgba(26,17,38,.09)}
+.hd.small .logo .wm small{opacity:0;max-height:0;transition:opacity .2s}
+.hd .logo .wm small{transition:opacity .2s;overflow:hidden}
+
+.pcard .tagb{animation:badgePulse 2.8s ease-in-out infinite;will-change:transform}
+.pcard{transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .2s ease}
+.pcard:active{transform:scale(.985)}
+.pcard .add,.btn,.pill,.fin,.thumb,.catcard{transition:background .18s ease,color .18s ease,transform .16s ease,box-shadow .18s ease,border-color .18s ease}
+.btn:active,.pcard .add:active{transform:scale(.97)}
+.dot.pop{animation:dotPop .38s cubic-bezier(.2,.9,.3,1.4)}
+.hero-top>*{animation:riseIn .62s cubic-bezier(.2,.7,.3,1) both}
+.hero-top>*:nth-child(2){animation-delay:.07s}
+.hero-top>*:nth-child(3){animation-delay:.15s}
+.hero .sbar{animation:riseIn .62s .22s cubic-bezier(.2,.7,.3,1) both}
+.hero .pills{animation:riseIn .62s .28s cubic-bezier(.2,.7,.3,1) both}
+.hero .hctas{animation:riseIn .62s .34s cubic-bezier(.2,.7,.3,1) both}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.pcard.rv{transition-delay:0s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1!important;transform:none!important}
+  .strip .track{animation:none!important;transform:none!important}
+}
 </style>
 </head>
 <body>
 <div class="shell">
+  <div class="strip" aria-hidden="true"><div class="track">
+    <span>توصيل وتركيب <b>مجانًا</b> فوق 10,000 ج.م</span>
+    <span><b>خصم 10%</b> على أطقم السفرة هذا الأسبوع</span>
+    <span>تفصيل على مقاسك في <b>7 أيام</b></span>
+    <span>دفع عند الاستلام أو تحويل محفظة</span>
+  </div></div>
   <header class="hd">
     <div class="hd-side">
       <button class="ico" id="btnSearch" aria-label="بحث">
@@ -570,10 +621,10 @@ const PRODUCTS = [
     bullets: ['سطح داير بحد مشطوف', 'قاعدة مركزية', 'دهان بودرة', 'تتفك في 4 قطع']
   },
   {
-    id: 'dining-marble', name: 'ترابيزة سفرة 180×90 بسطح رخام', cat: 'dining', kind: 'dining',
+    id: 'dining-marble', name: 'ترابيزة سفرة رخام دائرية 130', cat: 'dining', kind: 'dining',
     price: 24500, stock: 2, tag: 'جديد',
     lead: 'ترابيزة كبيرة بسطح رخام طبيعي على هيكل حديد، لستة أو ثمانية أفراد.',
-    dim: '180 × 90 × 75', weight: '56 كجم', mat: 'هيكل حديد مطلي بودرة + سطح رخام طبيعي · شغل يد في مصر',
+    dim: '130 × 130 × 75', weight: '44 كجم', mat: 'هيكل حديد مطلي بودرة + سطح رخام طبيعي · شغل يد في مصر',
     finishes: ['black', 'gold'],
     marble: ['white', 'beige', 'black'],
     bullets: ['سطح رخام طبيعي 2 سم', 'هيكل حديد مطلي بودرة', 'الرخام بيتحدد لونه مع الأوردر', 'التركيب على الورشة'],
@@ -604,15 +655,15 @@ const PRODUCTS = [
     bullets: ['قطعتين بأحجام مختلفة', 'بيتداخلوا في مساحة 55 سم', 'سطح حديد مدور الحواف', 'لون واحد للقطعتين']
   },
   {
-    id: 'coffee-c', name: 'ترابيزة جانبية C للكنبة', cat: 'coffee', kind: 'cTable',
+    id: 'coffee-c', name: 'ترابيزة وسط سودا 90×50', cat: 'coffee', kind: 'cTable',
     price: 4990, stock: 9,
     lead: 'بتدخل تحت الكنبة، سطح للأكل والمشروب وأنت قاعد.',
-    dim: '45 × 35 × 60', weight: '9 كجم', mat: MAT_LINE,
+    dim: '90 × 50 × 40', weight: '14 كجم', mat: MAT_LINE,
     finishes: ['black', 'gold', 'white'],
     bullets: ['شكل C بيدخل تحت الكنبة', 'سطح 45×35 سم', 'وزن 9 كجم بس', 'تتنقل بيد واحدة']
   },
   {
-    id: 'console-marble', name: 'كونسول مدخل 125 بسطح رخام', cat: 'console', kind: 'console',
+    id: 'console-marble', name: 'كونسول بار خشب ومعدن 120', cat: 'console', kind: 'console',
     price: 14900, stock: 3, tag: 'الأكثر مبيعًا',
     lead: 'كونسول رفيع للمدخل بسطح رخام ورف سفلي، سطح للمفاتيح ورف للأحذية.',
     dim: '125 × 40 × 90', weight: '32 كجم', mat: 'هيكل حديد مطلي بودرة + سطح رخام · شغل يد في مصر',
@@ -647,7 +698,7 @@ const PRODUCTS = [
     bullets: ['مسند رجل حديد', 'قعدة دايرية', 'ارتفاع مناسب للكاونتر', 'قاعدة ثابتة']
   },
   {
-    id: 'stool-bar', name: 'ستول بار داير', cat: 'seating', kind: 'stool',
+    id: 'stool-bar', name: 'ستول خشب بقوائم معدن', cat: 'seating', kind: 'stool',
     price: 3500, stock: 10,
     lead: 'ستول داير بثلاث أرجل، للبار أو جنب التسريحة أو ككرسي إضافي.',
     dim: '35 × 35 × 75', weight: '6 كجم', mat: MAT_LINE,
@@ -655,7 +706,7 @@ const PRODUCTS = [
     bullets: ['ثلاث أرجل ثابتة', 'قعدة دايرية 35 سم', 'يستحمل 110 كجم', 'أطراف مطاط مش بتخدش']
   },
   {
-    id: 'chair-dining', name: 'كرسي سفرة معدن', cat: 'seating', kind: 'chair',
+    id: 'chair-dining', name: 'كرسي سفرة معدن وخشب', cat: 'seating', kind: 'chair',
     price: 3650, stock: 16,
     lead: 'كرسي معدن بسيط وقوي، يتكمّل مع ترابيزة السفرة أو يستخدم لوحده.',
     dim: '45 × 45 × 85', weight: '7 كجم', mat: MAT_LINE,
@@ -664,10 +715,10 @@ const PRODUCTS = [
     bullets: ['هيكل حديد 2 مم', 'قعدة قماش أو حديد', 'يستحمل 120 كجم', 'بيتكدس']
   },
   {
-    id: 'outdoor-set2', name: 'طقم جاردن: ترابيزة 80 + 2 كراسي', cat: 'outdoor', kind: 'outdoorSet',
+    id: 'outdoor-set2', name: 'طقم جاردن: ترابيزة 150 + 6 كراسي', cat: 'outdoor', kind: 'outdoorSet',
     price: 14800, stock: 4,
     lead: 'طقم جاهز للبلكونة أو التراس: ترابيزة دايرية 80 وكرسيين معدن.',
-    dim: '80 × 80 × 72', weight: '42 كجم', mat: 'حديد مجلفن مطلي بودرة خارجي · شغل يد في مصر',
+    dim: '150 × 90 × 74', weight: '58 كجم', mat: 'حديد مجلفن مطلي بودرة خارجي · شغل يد في مصر',
     finishes: ['olive', 'black', 'grey'],
     bullets: ['3 قطع بسعر واحد', 'دهان خارجي مقاوم للشمس', 'كراسي بميل مريح للظهر', 'تتفك بسهولة للنقل']
   },
@@ -680,10 +731,10 @@ const PRODUCTS = [
     bullets: ['ترابيزة + 4 كراسي', 'حديد مجلفن مش بيصدي', 'سطح شرائح بيفصل المية', 'أرجل بأطراف مطاط']
   },
   {
-    id: 'outdoor-table', name: 'ترابيزة جاردن 140×80', cat: 'outdoor', kind: 'outdoorRound',
+    id: 'outdoor-table', name: 'ترابيزة جاردن دائرية 80 + كرسيين', cat: 'outdoor', kind: 'outdoorRound',
     price: 6500, stock: 6,
     lead: 'ترابيزة خارجية لوحدها لو عندك كراسي، مقاومة للشمس والمطر.',
-    dim: '140 × 80 × 74', weight: '34 كجم', mat: 'حديد مجلفن مطلي بودرة خارجي · شغل يد في مصر',
+    dim: '80 × 80 × 72', weight: '22 كجم', mat: 'حديد مجلفن مطلي بودرة خارجي · شغل يد في مصر',
     finishes: ['black', 'olive', 'grey', 'white'],
     bullets: ['دهان خارجي', 'سطح شرائح', 'قاعدة ثابتة', 'تتشحن مفكوكة']
   },
@@ -696,10 +747,10 @@ const PRODUCTS = [
     bullets: ['3 أرفف', 'شبكة حديد ملحومة', 'بيتحمل 15 كجم للرف', 'بيجي بمسمار تثبيت']
   },
   {
-    id: 'shelf-corner', name: 'منظم رفوف مطبخ', cat: 'shelves', kind: 'consoleShelf',
+    id: 'shelf-corner', name: 'شلفات حائط خشب ومعدن (2 رف)', cat: 'shelves', kind: 'consoleShelf',
     price: 1950, stock: 9,
     lead: 'منظم بمستويين للمطبخ أو البانيو، بيدخل في الزوايا الضيقة.',
-    dim: '60 × 25 × 70', weight: '6 كجم', mat: MAT_LINE,
+    dim: '90 × 22 × 45', weight: '6 كجم', mat: MAT_LINE,
     finishes: ['white', 'black', 'grey'],
     bullets: ['مستويين', 'عمق 25 سم', 'سهل التثبيت', 'متاح مقاس أكبر بالطلب']
   },
@@ -945,7 +996,7 @@ Object.assign(ART, {
   }
 });
 /* ---------------- صورة المنتج حسب التشطيب والرخام ---------------- */
-function productArt(p, finishKey, marbleKey) {
+function svgArt(p, finishKey, marbleKey) {
   const f = FINISHES[finishKey || p.finishes[0]] || FINISHES.black;
   const m = marbleKey && MARBLES[marbleKey] ? MARBLES[marbleKey].hex : (p.marble && p.marble.length ? MARBLES[p.marble[0]].hex : null);
   MARBLE_TOP = p.marble ? (m || MARBLES.white.hex) : null;
@@ -953,6 +1004,13 @@ function productArt(p, finishKey, marbleKey) {
   const out = fn(f.hex, p.id);
   MARBLE_TOP = null;
   return out;
+}
+/* صورة حقيقية فوق الرسم — الرسم بيظهر لو الصورة ما حمّلتش */
+function productArt(p, finishKey, marbleKey) {
+  const svg = svgArt(p, finishKey, marbleKey);
+  const alt = esc(p.name);
+  return `<img class="ph" src="${p.id}.jpg" alt="${alt}" loading="lazy" decoding="async"
+     onerror="this.style.display='none'">` + svg;
 }
 /* ---------------- أرقام ومقاسات في نص عربي ---------------- */
 const lat = s => String(s == null ? '' : s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
@@ -1667,6 +1725,66 @@ window.addEventListener('hashchange', render);
 load();
 render();
 syncBadges();
+</script>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* الشريط المتحرك: نكرر المحتوى مرتين لحركة مستمرة */
+  function marquee(){
+    document.querySelectorAll('.strip .track').forEach(function(t){
+      if(t.dataset.dup) return; t.dataset.dup='1';
+      t.innerHTML = t.innerHTML + t.innerHTML;
+    });
+  }
+  var io = (!reduce && 'IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{rootMargin:'0px 0px -6% 0px',threshold:.06}) : null;
+
+  function revealNow(){
+    if(!io) return;
+    var els = document.querySelectorAll('.catcard, .pcard, .promo, .feats, .brandrow, .brands, .qhelp, .sect, .sec, .pdp .pdpb, .cartlist, .orders, footer');
+    els.forEach(function(el){
+      if(el.classList.contains('in')) return;
+      var r = el.getBoundingClientRect();
+      if(r.top < (window.innerHeight||800) * 0.92){ el.classList.add('in'); return; }
+      el.classList.add('rv'); io.observe(el);
+    });
+    clearTimeout(window.__rvT);
+    window.__rvT = setTimeout(function(){
+      document.querySelectorAll('.rv:not(.in)').forEach(function(el){ el.classList.add('in'); });
+    }, 1400);
+  }
+  function header(){
+    var h = document.querySelector('.hd'); if(!h) return;
+    h.classList.toggle('small', (window.scrollY||0) > 36);
+  }
+  window.addEventListener('scroll', header, {passive:true});
+
+  function hook(name){
+    var fn = window[name];
+    if(typeof fn !== 'function' || fn.__hooked) return;
+    var w = function(){
+      var r = fn.apply(this, arguments);
+      try{ marquee(); revealNow(); header(); }catch(e){}
+      return r;
+    };
+    w.__hooked = true; window[name] = w;
+  }
+  ['render','syncBadges'].forEach(hook);
+
+  /* نبضة على رقم السلة لما يتغير */
+  var dot = document.getElementById('cartDot');
+  if(dot && 'MutationObserver' in window){
+    new MutationObserver(function(){
+      if(dot.hidden) return;
+      dot.classList.remove('pop'); void dot.offsetWidth; dot.classList.add('pop');
+    }).observe(dot,{childList:true,characterData:true,attributes:true,attributeFilter:['hidden']});
+  }
+
+  marquee(); revealNow(); header();
+  setTimeout(function(){ marquee(); revealNow(); header(); }, 60);
+})();
 </script>
 </body>
 </html>
