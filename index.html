@@ -365,6 +365,7 @@ img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index
 .pcard:active .pic img.ph{transform:scale(1.03)}
 .stage img.ph{position:absolute;inset:0;height:100%}
 .stage{aspect-ratio:1/1;overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
 .pcard .tagb{top:8px;inset-inline-start:8px;font-size:9.5px;padding:3px 8px}
 .pcard .pb{padding:8px 8px 0}
 .pcard .nm{font-size:11.5px;font-weight:800;line-height:1.45;min-height:34px}
@@ -416,6 +417,7 @@ img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index
 .hd .logo .wm small{transition:opacity .2s;overflow:hidden}
 
 .pcard .tagb{animation:badgePulse 2.8s ease-in-out infinite;will-change:transform}
+.pcard .tagb-off{inset-inline-start:auto;inset-inline-end:8px;background:var(--accent);color:#fff;animation-delay:.9s}
 .pcard{transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .2s ease}
 .pcard:active{transform:scale(.985)}
 .pcard .add,.btn,.pill,.fin,.thumb,.catcard{transition:background .18s ease,color .18s ease,transform .16s ease,box-shadow .18s ease,border-color .18s ease}
@@ -1092,6 +1094,7 @@ function productCard(p) {
     <div class="pic">
       ${productArt(p, fin, S.marble[p.id])}
       ${p.tag ? `<span class="tagb">${esc(p.tag)}</span>` : ''}
+      ${p.old ? `<span class="tagb tagb-off">-${Math.round((1 - p.price / p.old) * 100)}%</span>` : ''}
     </div>
     <div class="pb">
       <div class="nm">${fmtTxt(p.name)}</div>
